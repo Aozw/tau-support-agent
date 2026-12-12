@@ -1,52 +1,51 @@
 """Summarise tokens, cost, reward and duration for a tau2-bench run.
 
 Usage (from the project root):
-    python scripts/run_cost.py runs/00-smoke
+    python scripts/run_cost.py runs/01-baseline-dev
 
-It reads every .json file under the folder you pass, finds each simulation
-(any object with a "messages" list), and sums token usage per role:
-  - "assistant" messages -> agent (Sonnet 5.5)
-  - "user" messages      -> simulated user (Haiku 5.5)
-
-Cost is computed from tokens with the prices below, because LiteLLM may not
-have prices for new models and can report 0. Check the totals against the
-Anthropic Console usage page after the first run.
+Reads every .json file under the folder, finds each simulation (any object
+with a "messages" list) and reports per simulation:
+  - tokens for the agent ("assistant" messages) and simulated user ("user")
+  - cache reads and writes (from raw_data.usage), so caching savings show up
+  - cost: the sum of each message's "cost" field, which LiteLLM computes from
+    the real prices including cache discounts
+  - a cross-check cost computed from tokens with the price table below
 """
 
 import json
 import sys
 from pathlib import Path
 
-# USD per million tokens, from platform.claude.com pricing (Dec 2026).
+# USD per million tokens (platform.claude.com pricing, Dec 2026).
 PRICES = {
-    "agent": {"in": 2.00, "out": 10.00},  # Claude Sonnet 5.5
-    "user": {  # Claude Haiku 5.5, tiered by prompt length per request
-        "in": 0.10,
-        "out": 0.50,
-        "in_long": 0.50,
-        "out_long": 2.50,
-        "long_threshold": 100_000,
-    },
+    "agent": {"in": 2.00, "out": 10.00, "cache_read": 0.10, "cache_write": 2.50},  # Sonnet 5.5
+    "user": {"in": 0.10, "out": 0.50, "cache_read": 0.01, "cache_write": 0.125},   # Haiku 5.5 (<=100K prompt)
 }
+HAIKU_LONG = {"in": 0.50, "out": 2.50, "cache_read": 0.05, "cache_write": 0.625}   # Haiku 5.5 (>100K prompt)
 ROLE_MAP = {"assistant": "agent", "user": "user"}
+FIELDS = ("in", "out", "cache_read", "cache_write")
 
 
-def usage_tokens(usage):
-    """Return (input, output) tokens from a LiteLLM or Anthropic usage dict."""
+def message_usage(msg):
+    """Return dict of in (uncached), out, cache_read, cache_write tokens, or None."""
+    usage = msg.get("usage")
     if not isinstance(usage, dict):
         return None
-    inp = usage.get("prompt_tokens", usage.get("input_tokens"))
-    out = usage.get("completion_tokens", usage.get("output_tokens"))
-    if inp is None and out is None:
-        return None
-    return int(inp or 0), int(out or 0)
+    prompt = int(usage.get("prompt_tokens") or usage.get("input_tokens") or 0)
+    out = int(usage.get("completion_tokens") or usage.get("output_tokens") or 0)
+    raw = ((msg.get("raw_data") or {}).get("usage")) or {}
+    read = int(raw.get("cache_read_input_tokens") or 0)
+    write = int(raw.get("cache_creation_input_tokens") or 0)
+    # LiteLLM's prompt_tokens includes cached tokens; split them out.
+    uncached = max(prompt - read - write, 0)
+    return {"in": uncached, "out": out, "cache_read": read, "cache_write": write, "prompt": prompt}
 
 
-def request_cost(role, inp, out):
+def token_cost(role, u):
     p = PRICES[role]
-    if "long_threshold" in p and inp > p["long_threshold"]:
-        return (inp * p["in_long"] + out * p["out_long"]) / 1e6
-    return (inp * p["in"] + out * p["out"]) / 1e6
+    if role == "user" and u["prompt"] > 100_000:
+        p = HAIKU_LONG
+    return sum(u[f] * p[f] for f in FIELDS) / 1e6
 
 
 def find_simulations(obj):
@@ -67,21 +66,29 @@ def summarise(sim):
         "trial": sim.get("trial", "?"),
         "reward": (sim.get("reward_info") or {}).get("reward"),
         "duration_s": sim.get("duration"),
-        "reported_cost": (sim.get("agent_cost") or 0) + (sim.get("user_cost") or 0),
-        "agent_in": 0, "agent_out": 0, "user_in": 0, "user_out": 0,
-        "agent_calls": 0, "user_calls": 0, "cost": 0.0,
+        "cost": 0.0,        # sum of LiteLLM per-message costs
+        "token_cost": 0.0,  # cross-check from the price table
     }
+    for role in ("agent", "user"):
+        for f in FIELDS:
+            row[f"{role}_{f}"] = 0
     for msg in sim["messages"]:
         role = ROLE_MAP.get(msg.get("role"))
-        toks = usage_tokens(msg.get("usage"))
-        if role is None or toks is None:
+        if role is None:
             continue
-        inp, out = toks
-        row[f"{role}_in"] += inp
-        row[f"{role}_out"] += out
-        row[f"{role}_calls"] += 1
-        row["cost"] += request_cost(role, inp, out)
+        if isinstance(msg.get("cost"), (int, float)):
+            row["cost"] += msg["cost"]
+        u = message_usage(msg)
+        if u is None:
+            continue
+        for f in FIELDS:
+            row[f"{role}_{f}"] += u[f]
+        row["token_cost"] += token_cost(role, u)
     return row
+
+
+def fmt_reward(r):
+    return f"{r:.1f}" if isinstance(r, (int, float)) else "err"
 
 
 def main(folder):
@@ -102,30 +109,39 @@ def main(folder):
         print(f"No simulations found under {folder}.")
         return
 
-    header = (f"{'task':<14}{'trial':>6}{'reward':>8}{'secs':>8}"
-              f"{'agent in':>11}{'agent out':>11}{'user in':>10}{'user out':>10}"
-              f"{'cost $':>9}{'tau2 $':>9}")
+    sims.sort(key=lambda r: (int(r["task"]) if r["task"].isdigit() else r["task"], str(r["trial"])))
+    header = (f"{'task':<8}{'trial':>6}{'reward':>8}{'secs':>7}"
+              f"{'agent in':>10}{'cached':>10}{'agent out':>11}{'user in':>9}{'user out':>10}"
+              f"{'cost $':>9}{'check $':>9}")
     print(header)
     print("-" * len(header))
     for r in sims:
         secs = f"{r['duration_s']:.0f}" if isinstance(r["duration_s"], (int, float)) else "?"
-        print(f"{r['task'][:13]:<14}{r['trial']!s:>6}{r['reward']!s:>8}{secs:>8}"
-              f"{r['agent_in']:>11,}{r['agent_out']:>11,}{r['user_in']:>10,}{r['user_out']:>10,}"
-              f"{r['cost']:>9.3f}{r['reported_cost']:>9.3f}")
+        agent_in = r["agent_in"] + r["agent_cache_write"]
+        print(f"{r['task'][:7]:<8}{r['trial']!s:>6}{fmt_reward(r['reward']):>8}{secs:>7}"
+              f"{agent_in:>10,}{r['agent_cache_read']:>10,}{r['agent_out']:>11,}"
+              f"{r['user_in'] + r['user_cache_read'] + r['user_cache_write']:>9,}{r['user_out']:>10,}"
+              f"{r['cost']:>9.3f}{r['token_cost']:>9.3f}")
 
     n = len(sims)
-    tot = {k: sum(r[k] for r in sims) for k in
-           ("agent_in", "agent_out", "user_in", "user_out", "cost", "reported_cost")}
-    total_tokens = tot["agent_in"] + tot["agent_out"] + tot["user_in"] + tot["user_out"]
+    rewards = [r["reward"] for r in sims if isinstance(r["reward"], (int, float))]
+    durations = [r["duration_s"] for r in sims if isinstance(r["duration_s"], (int, float))]
+    tot = {k: sum(r[k] for r in sims) for k in sims[0] if k not in ("task", "trial", "reward", "duration_s")}
+    total_tokens = sum(tot[f"{role}_{f}"] for role in ("agent", "user") for f in FIELDS)
+
     print("-" * len(header))
-    print(f"Simulations: {n}")
+    print(f"Simulations: {n}  (scored: {len(rewards)}, errors: {n - len(rewards)})")
+    if rewards:
+        print(f"Average reward (pass^1 over trials): {sum(rewards) / len(rewards):.3f}")
+    if durations:
+        print(f"Avg duration: {sum(durations) / len(durations):.0f}s")
     print(f"Total tokens: {total_tokens:,}  (per run: {total_tokens / n:,.0f})")
-    print(f"  agent in/out: {tot['agent_in']:,} / {tot['agent_out']:,}")
-    print(f"  user  in/out: {tot['user_in']:,} / {tot['user_out']:,}")
-    print(f"Cost from tokens: ${tot['cost']:.3f}  (per run: ${tot['cost'] / n:.3f})")
-    print(f"Cost reported by tau2/LiteLLM: ${tot['reported_cost']:.3f}")
-    if total_tokens == 0:
-        print("\nNo token usage found in the result files. Use the Console usage page instead.")
+    print(f"  agent: uncached in {tot['agent_in']:,} | cache read {tot['agent_cache_read']:,} | "
+          f"cache write {tot['agent_cache_write']:,} | out {tot['agent_out']:,}")
+    print(f"  user:  uncached in {tot['user_in']:,} | cache read {tot['user_cache_read']:,} | "
+          f"cache write {tot['user_cache_write']:,} | out {tot['user_out']:,}")
+    print(f"Cost (LiteLLM per-message): ${tot['cost']:.3f}  (per run: ${tot['cost'] / n:.3f})")
+    print(f"Cost (token cross-check):   ${tot['token_cost']:.3f}")
 
 
 if __name__ == "__main__":

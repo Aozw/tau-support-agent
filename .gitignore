@@ -1,0 +1,4 @@
+tau2-bench/
+.env
+.venv/
+__pycache__/

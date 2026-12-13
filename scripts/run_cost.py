@@ -9,7 +9,7 @@ with a "messages" list) and reports per simulation:
   - cache reads and writes (from raw_data.usage), so caching savings show up
   - cost: the sum of each message's "cost" field, which LiteLLM computes from
     the real prices including cache discounts
-  - a cross-check cost computed from tokens with the price table below
+  - a cross-check cost computed from tokens, priced by each message's model
 """
 
 import json
@@ -17,11 +17,9 @@ import sys
 from pathlib import Path
 
 # USD per million tokens (platform.claude.com pricing, Dec 2026).
-PRICES = {
-    "agent": {"in": 2.00, "out": 10.00, "cache_read": 0.10, "cache_write": 2.50},  # Sonnet 5.5
-    "user": {"in": 0.10, "out": 0.50, "cache_read": 0.01, "cache_write": 0.125},   # Haiku 5.5 (<=100K prompt)
-}
-HAIKU_LONG = {"in": 0.50, "out": 2.50, "cache_read": 0.05, "cache_write": 0.625}   # Haiku 5.5 (>100K prompt)
+SONNET = {"in": 2.00, "out": 10.00, "cache_read": 0.10, "cache_write": 2.50}      # Sonnet 5.5
+HAIKU = {"in": 0.10, "out": 0.50, "cache_read": 0.01, "cache_write": 0.125}       # Haiku 5.5 (<=100K prompt)
+HAIKU_LONG = {"in": 0.50, "out": 2.50, "cache_read": 0.05, "cache_write": 0.625}  # Haiku 5.5 (>100K prompt)
 ROLE_MAP = {"assistant": "agent", "user": "user"}
 FIELDS = ("in", "out", "cache_read", "cache_write")
 
@@ -41,10 +39,14 @@ def message_usage(msg):
     return {"in": uncached, "out": out, "cache_read": read, "cache_write": write, "prompt": prompt}
 
 
-def token_cost(role, u):
-    p = PRICES[role]
-    if role == "user" and u["prompt"] > 100_000:
-        p = HAIKU_LONG
+def token_cost(msg, u):
+    model = str((msg.get("raw_data") or {}).get("model") or "")
+    if "sonnet" in model:
+        p = SONNET
+    elif "haiku" in model:
+        p = HAIKU_LONG if u["prompt"] > 100_000 else HAIKU
+    else:
+        return 0.0  # unknown model: rely on the LiteLLM cost column
     return sum(u[f] * p[f] for f in FIELDS) / 1e6
 
 
@@ -83,7 +85,7 @@ def summarise(sim):
             continue
         for f in FIELDS:
             row[f"{role}_{f}"] += u[f]
-        row["token_cost"] += token_cost(role, u)
+        row["token_cost"] += token_cost(msg, u)
     return row
 
 

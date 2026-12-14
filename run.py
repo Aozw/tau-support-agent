@@ -44,10 +44,11 @@ def register_agents() -> None:
     from tau2.registry import registry
 
     try:
-        from agent.guarded_agent import create_guarded_agent
+        from agent.guarded_agent import create_guarded_agent, create_guarded_agent_v1_1
     except ImportError:
         return  # agent not written yet; built-in agents still work
     registry.register_agent_factory(create_guarded_agent, "guarded_agent")
+    registry.register_agent_factory(create_guarded_agent_v1_1, "guarded_agent_v1_1")
 
 
 if __name__ == "__main__":

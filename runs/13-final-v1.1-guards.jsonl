@@ -1,0 +1,261 @@
+{"task_id": "12", "guard": "one_tool_call", "dropped": ["get_order_details"]}
+{"task_id": "18", "guard": "one_tool_call", "dropped": ["get_order_details"]}
+{"task_id": "9", "guard": "one_tool_call", "dropped": ["get_order_details", "get_order_details"]}
+{"task_id": "5", "guard": "one_tool_call", "dropped": ["get_order_details"]}
+{"task_id": "5", "guard": "one_tool_call", "dropped": ["get_product_details"]}
+{"task_id": "26", "guard": "one_tool_call", "dropped": ["get_order_details", "get_order_details", "get_order_details"]}
+{"task_id": "26", "guard": "one_tool_call", "dropped": ["get_order_details", "get_order_details"]}
+{"task_id": "27", "guard": "one_tool_call", "dropped": ["get_order_details", "get_order_details", "get_order_details"]}
+{"task_id": "26", "guard": "one_tool_call", "dropped": ["get_order_details"]}
+{"task_id": "27", "guard": "one_tool_call", "dropped": ["get_order_details", "get_order_details"]}
+{"task_id": "33", "guard": "one_tool_call", "dropped": ["get_order_details", "get_order_details"]}
+{"task_id": "33", "guard": "one_tool_call", "dropped": ["get_order_details"]}
+{"task_id": "32", "guard": "one_tool_call", "dropped": ["get_order_details", "get_order_details", "get_order_details"]}
+{"task_id": "32", "guard": "one_tool_call", "dropped": ["get_order_details"]}
+{"task_id": "38", "guard": "one_tool_call", "dropped": ["get_product_details", "get_product_details", "get_product_details"]}
+{"task_id": "38", "guard": "one_tool_call", "dropped": ["get_product_details", "get_product_details"]}
+{"task_id": "39", "guard": "one_tool_call", "dropped": ["get_order_details"]}
+{"guard": "item_option_warning", "tool": "modify_pending_order_items", "items": ["7624783998 (color: black, brightness: high, power source: AC adapter)", "9612497925 (color: blue, size: M, material: cotton, style: crew neck)"]}
+{"task_id": "42", "guard": "one_tool_call", "dropped": ["get_order_details"]}
+{"task_id": "49", "guard": "one_tool_call", "dropped": ["get_order_details", "get_order_details", "get_order_details", "get_order_details"]}
+{"task_id": "49", "guard": "one_tool_call", "dropped": ["get_order_details", "get_order_details", "get_order_details"]}
+{"task_id": "53", "guard": "one_tool_call", "dropped": ["get_order_details", "get_order_details"]}
+{"task_id": "53", "guard": "one_tool_call", "dropped": ["get_order_details"]}
+{"task_id": "51", "guard": "one_tool_call", "dropped": ["get_order_details", "get_order_details"]}
+{"task_id": "55", "guard": "one_tool_call", "dropped": ["find_user_id_by_email"]}
+{"task_id": "56", "guard": "one_tool_call", "dropped": ["get_order_details", "get_order_details"]}
+{"task_id": "56", "guard": "one_tool_call", "dropped": ["get_order_details"]}
+{"task_id": "55", "guard": "one_tool_call", "dropped": ["get_order_details", "get_order_details", "get_order_details", "get_order_details"]}
+{"task_id": "60", "guard": "one_tool_call", "dropped": ["get_order_details"]}
+{"task_id": "55", "guard": "one_tool_call", "dropped": ["cancel_pending_order"]}
+{"guard": "item_option_warning", "tool": "modify_pending_order_items", "items": ["6077640618 (color: blue, battery life: 8 hours, water resistance: not resistant)"]}
+{"task_id": "55", "guard": "one_tool_call", "dropped": ["return_delivered_order_items"]}
+{"task_id": "62", "guard": "one_tool_call", "dropped": ["get_order_details"]}
+{"task_id": "64", "guard": "one_tool_call", "dropped": ["get_order_details", "get_order_details"]}
+{"task_id": "64", "guard": "one_tool_call", "dropped": ["get_order_details"]}
+{"task_id": "68", "guard": "one_tool_call", "dropped": ["get_order_details"]}
+{"task_id": "70", "guard": "one_tool_call", "dropped": ["get_order_details", "get_order_details", "get_order_details"]}
+{"task_id": "70", "guard": "one_tool_call", "dropped": ["get_order_details"]}
+{"task_id": "71", "guard": "one_tool_call", "dropped": ["get_order_details", "get_order_details", "get_order_details"]}
+{"task_id": "74", "guard": "one_tool_call", "dropped": ["get_order_details", "get_order_details", "get_order_details"]}
+{"guard": "order_id_warning", "tool": "exchange_delivered_order_items", "order_id": "#W3947049"}
+{"guard": "item_option_warning", "tool": "exchange_delivered_order_items", "items": ["9013366374 (size: M, color: blue, ventilation: high)"]}
+{"task_id": "74", "guard": "one_tool_call", "dropped": ["get_order_details", "get_order_details"]}
+{"task_id": "74", "guard": "one_tool_call", "dropped": ["get_order_details"]}
+{"task_id": "71", "guard": "one_tool_call", "dropped": ["get_product_details"]}
+{"task_id": "74", "guard": "one_tool_call", "dropped": ["get_product_details"]}
+{"task_id": "79", "guard": "one_tool_call", "dropped": ["get_order_details", "get_order_details"]}
+{"task_id": "79", "guard": "one_tool_call", "dropped": ["get_order_details"]}
+{"task_id": "86", "guard": "one_tool_call", "dropped": ["get_order_details", "get_order_details", "get_order_details", "get_order_details"]}
+{"task_id": "86", "guard": "one_tool_call", "dropped": ["get_order_details", "get_order_details", "get_order_details"]}
+{"task_id": "86", "guard": "one_tool_call", "dropped": ["get_order_details", "get_order_details"]}
+{"task_id": "90", "guard": "one_tool_call", "dropped": ["get_order_details", "get_order_details"]}
+{"task_id": "90", "guard": "one_tool_call", "dropped": ["get_order_details"]}
+{"task_id": "94", "guard": "one_tool_call", "dropped": ["get_order_details", "get_order_details"]}
+{"task_id": "94", "guard": "one_tool_call", "dropped": ["get_order_details"]}
+{"task_id": "97", "guard": "one_tool_call", "dropped": ["get_order_details"]}
+{"task_id": "100", "guard": "one_tool_call", "dropped": ["get_order_details", "get_order_details", "get_order_details", "get_order_details"]}
+{"task_id": "100", "guard": "one_tool_call", "dropped": ["get_order_details", "get_order_details", "get_order_details"]}
+{"task_id": "101", "guard": "one_tool_call", "dropped": ["get_order_details", "get_order_details"]}
+{"task_id": "101", "guard": "one_tool_call", "dropped": ["get_order_details"]}
+{"task_id": "102", "guard": "one_tool_call", "dropped": ["get_order_details", "get_order_details"]}
+{"task_id": "102", "guard": "one_tool_call", "dropped": ["get_order_details"]}
+{"guard": "item_option_warning", "tool": "modify_pending_order_items", "items": ["9440686670 (color: green, battery life: 20 hours, water resistance: no)"]}
+{"task_id": "108", "guard": "one_tool_call", "dropped": ["get_order_details", "get_order_details"]}
+{"task_id": "108", "guard": "one_tool_call", "dropped": ["get_order_details"]}
+{"task_id": "111", "guard": "one_tool_call", "dropped": ["get_order_details", "get_order_details", "get_order_details"]}
+{"task_id": "111", "guard": "one_tool_call", "dropped": ["get_order_details", "get_order_details"]}
+{"task_id": "111", "guard": "one_tool_call", "dropped": ["get_order_details"]}
+{"guard": "item_option_warning", "tool": "modify_pending_order_items", "items": ["6956751343 (deck material: bamboo, length: 34 inch, design: custom)"]}
+{"task_id": "5", "guard": "one_tool_call", "dropped": ["get_order_details", "get_order_details"]}
+{"task_id": "9", "guard": "one_tool_call", "dropped": ["get_order_details", "get_order_details"]}
+{"task_id": "9", "guard": "one_tool_call", "dropped": ["get_product_details"]}
+{"task_id": "12", "guard": "one_tool_call", "dropped": ["get_order_details"]}
+{"task_id": "5", "guard": "one_tool_call", "dropped": ["get_product_details"]}
+{"task_id": "18", "guard": "one_tool_call", "dropped": ["get_order_details"]}
+{"task_id": "26", "guard": "one_tool_call", "dropped": ["get_order_details", "get_order_details", "get_order_details"]}
+{"task_id": "26", "guard": "one_tool_call", "dropped": ["get_order_details", "get_order_details"]}
+{"task_id": "27", "guard": "one_tool_call", "dropped": ["get_order_details", "get_order_details", "get_order_details"]}
+{"task_id": "27", "guard": "one_tool_call", "dropped": ["get_order_details", "get_order_details"]}
+{"task_id": "32", "guard": "one_tool_call", "dropped": ["get_order_details", "get_order_details", "get_order_details", "get_order_details"]}
+{"task_id": "32", "guard": "one_tool_call", "dropped": ["get_order_details", "get_order_details", "get_order_details"]}
+{"task_id": "32", "guard": "one_tool_call", "dropped": ["get_order_details"]}
+{"task_id": "27", "guard": "write_gate", "attempt": 0, "tool": "exchange_delivered_order_items", "arguments": {"order_id": "#W7181492", "item_ids": ["8118291112"], "new_item_ids": ["8277474082"], "payment_method_id": "paypal_3024827"}, "reasons": ["order #W7181492 has status 'return requested'; exchange_delivered_order_items requires status 'delivered'"]}
+{"task_id": "33", "guard": "one_tool_call", "dropped": ["get_order_details", "get_order_details"]}
+{"task_id": "33", "guard": "one_tool_call", "dropped": ["get_order_details"]}
+{"task_id": "36", "guard": "one_tool_call", "dropped": ["get_product_details", "get_product_details", "get_product_details"]}
+{"task_id": "36", "guard": "one_tool_call", "dropped": ["get_product_details", "get_product_details"]}
+{"task_id": "38", "guard": "one_tool_call", "dropped": ["get_product_details", "get_product_details", "get_product_details"]}
+{"task_id": "38", "guard": "one_tool_call", "dropped": ["get_product_details", "get_product_details"]}
+{"task_id": "42", "guard": "one_tool_call", "dropped": ["get_order_details"]}
+{"task_id": "49", "guard": "one_tool_call", "dropped": ["get_order_details", "get_order_details", "get_order_details", "get_order_details"]}
+{"task_id": "49", "guard": "one_tool_call", "dropped": ["get_order_details", "get_order_details", "get_order_details"]}
+{"task_id": "53", "guard": "one_tool_call", "dropped": ["get_order_details", "get_order_details"]}
+{"task_id": "55", "guard": "one_tool_call", "dropped": ["find_user_id_by_email"]}
+{"task_id": "55", "guard": "one_tool_call", "dropped": ["get_order_details", "get_order_details", "get_order_details", "get_order_details", "get_order_details"]}
+{"task_id": "56", "guard": "one_tool_call", "dropped": ["get_order_details"]}
+{"task_id": "61", "guard": "one_tool_call", "dropped": ["get_order_details"]}
+{"task_id": "55", "guard": "one_tool_call", "dropped": ["cancel_pending_order"]}
+{"task_id": "62", "guard": "one_tool_call", "dropped": ["get_order_details", "get_order_details"]}
+{"task_id": "62", "guard": "one_tool_call", "dropped": ["get_order_details"]}
+{"guard": "item_option_warning", "tool": "modify_pending_order_items", "items": ["6077640618 (color: blue, battery life: 8 hours, water resistance: not resistant)"]}
+{"task_id": "64", "guard": "one_tool_call", "dropped": ["get_order_details", "get_order_details"]}
+{"task_id": "64", "guard": "one_tool_call", "dropped": ["get_order_details"]}
+{"task_id": "70", "guard": "one_tool_call", "dropped": ["get_order_details", "get_order_details", "get_order_details"]}
+{"task_id": "68", "guard": "one_tool_call", "dropped": ["get_order_details"]}
+{"task_id": "70", "guard": "one_tool_call", "dropped": ["get_order_details", "get_order_details"]}
+{"task_id": "70", "guard": "one_tool_call", "dropped": ["get_order_details"]}
+{"task_id": "71", "guard": "one_tool_call", "dropped": ["get_order_details", "get_order_details", "get_order_details"]}
+{"guard": "order_id_warning", "tool": "exchange_delivered_order_items", "order_id": "#W3947049"}
+{"guard": "item_option_warning", "tool": "exchange_delivered_order_items", "items": ["9013366374 (size: M, color: blue, ventilation: high)"]}
+{"task_id": "74", "guard": "one_tool_call", "dropped": ["get_order_details", "get_order_details", "get_order_details"]}
+{"task_id": "71", "guard": "one_tool_call", "dropped": ["get_order_details"]}
+{"task_id": "74", "guard": "one_tool_call", "dropped": ["get_order_details", "get_order_details"]}
+{"task_id": "74", "guard": "one_tool_call", "dropped": ["get_order_details"]}
+{"task_id": "79", "guard": "one_tool_call", "dropped": ["get_order_details", "get_order_details"]}
+{"task_id": "79", "guard": "one_tool_call", "dropped": ["get_order_details"]}
+{"task_id": "74", "guard": "one_tool_call", "dropped": ["cancel_pending_order"]}
+{"task_id": "86", "guard": "one_tool_call", "dropped": ["get_order_details", "get_order_details", "get_order_details", "get_order_details"]}
+{"task_id": "86", "guard": "one_tool_call", "dropped": ["get_order_details", "get_order_details", "get_order_details"]}
+{"task_id": "90", "guard": "one_tool_call", "dropped": ["get_order_details", "get_order_details"]}
+{"guard": "item_option_warning", "tool": "modify_pending_order_items", "items": ["5917587651 (color: grey, size: medium, material: polyester, compartment: laptop)"]}
+{"task_id": "86", "guard": "one_tool_call", "dropped": ["get_order_details", "get_order_details"]}
+{"task_id": "90", "guard": "one_tool_call", "dropped": ["get_order_details"]}
+{"task_id": "94", "guard": "one_tool_call", "dropped": ["get_order_details", "get_order_details"]}
+{"task_id": "94", "guard": "one_tool_call", "dropped": ["get_order_details"]}
+{"task_id": "97", "guard": "one_tool_call", "dropped": ["get_order_details"]}
+{"task_id": "100", "guard": "one_tool_call", "dropped": ["get_order_details", "get_order_details", "get_order_details", "get_order_details"]}
+{"task_id": "100", "guard": "one_tool_call", "dropped": ["get_order_details", "get_order_details", "get_order_details"]}
+{"task_id": "101", "guard": "one_tool_call", "dropped": ["get_order_details", "get_order_details"]}
+{"task_id": "102", "guard": "one_tool_call", "dropped": ["get_order_details", "get_order_details"]}
+{"task_id": "102", "guard": "one_tool_call", "dropped": ["get_order_details"]}
+{"guard": "item_option_warning", "tool": "modify_pending_order_items", "items": ["9440686670 (color: green, battery life: 20 hours, water resistance: no)"]}
+{"task_id": "108", "guard": "one_tool_call", "dropped": ["get_order_details", "get_order_details"]}
+{"task_id": "108", "guard": "one_tool_call", "dropped": ["get_order_details"]}
+{"task_id": "111", "guard": "one_tool_call", "dropped": ["get_order_details", "get_order_details", "get_order_details"]}
+{"guard": "item_option_warning", "tool": "modify_pending_order_items", "items": ["9594745976 (deck material: plastic, length: 34 inch, design: custom)"]}
+{"task_id": "111", "guard": "one_tool_call", "dropped": ["get_order_details", "get_order_details"]}
+{"task_id": "111", "guard": "one_tool_call", "dropped": ["get_order_details"]}
+{"task_id": "5", "guard": "one_tool_call", "dropped": ["get_order_details", "get_order_details"]}
+{"task_id": "5", "guard": "one_tool_call", "dropped": ["get_product_details"]}
+{"task_id": "9", "guard": "one_tool_call", "dropped": ["get_order_details", "get_order_details"]}
+{"task_id": "9", "guard": "one_tool_call", "dropped": ["get_order_details"]}
+{"task_id": "12", "guard": "one_tool_call", "dropped": ["get_order_details"]}
+{"task_id": "18", "guard": "one_tool_call", "dropped": ["get_order_details"]}
+{"task_id": "26", "guard": "one_tool_call", "dropped": ["get_order_details", "get_order_details", "get_order_details"]}
+{"task_id": "26", "guard": "one_tool_call", "dropped": ["get_order_details", "get_order_details"]}
+{"task_id": "26", "guard": "one_tool_call", "dropped": ["get_order_details"]}
+{"task_id": "27", "guard": "one_tool_call", "dropped": ["get_order_details", "get_order_details", "get_order_details"]}
+{"task_id": "27", "guard": "one_tool_call", "dropped": ["get_order_details", "get_order_details"]}
+{"task_id": "32", "guard": "one_tool_call", "dropped": ["get_order_details", "get_order_details", "get_order_details"]}
+{"task_id": "33", "guard": "one_tool_call", "dropped": ["get_order_details", "get_order_details"]}
+{"task_id": "33", "guard": "one_tool_call", "dropped": ["get_order_details"]}
+{"task_id": "27", "guard": "write_gate", "attempt": 0, "tool": "exchange_delivered_order_items", "arguments": {"order_id": "#W7181492", "item_ids": ["8118291112"], "new_item_ids": ["8277474082"], "payment_method_id": "paypal_3024827"}, "reasons": ["order #W7181492 has status 'return requested'; exchange_delivered_order_items requires status 'delivered'"]}
+{"task_id": "36", "guard": "one_tool_call", "dropped": ["get_product_details", "get_product_details", "get_product_details"]}
+{"task_id": "36", "guard": "one_tool_call", "dropped": ["get_product_details", "get_product_details"]}
+{"task_id": "42", "guard": "one_tool_call", "dropped": ["get_order_details"]}
+{"task_id": "38", "guard": "one_tool_call", "dropped": ["get_product_details", "get_product_details"]}
+{"task_id": "49", "guard": "one_tool_call", "dropped": ["get_order_details", "get_order_details", "get_order_details", "get_order_details"]}
+{"task_id": "49", "guard": "one_tool_call", "dropped": ["get_order_details", "get_order_details", "get_order_details"]}
+{"task_id": "49", "guard": "one_tool_call", "dropped": ["get_order_details", "get_order_details"]}
+{"task_id": "53", "guard": "one_tool_call", "dropped": ["get_order_details", "get_order_details", "get_order_details"]}
+{"task_id": "53", "guard": "one_tool_call", "dropped": ["get_order_details", "get_order_details"]}
+{"task_id": "53", "guard": "one_tool_call", "dropped": ["get_order_details"]}
+{"task_id": "55", "guard": "one_tool_call", "dropped": ["get_order_details", "get_order_details", "get_order_details", "get_order_details"]}
+{"task_id": "56", "guard": "one_tool_call", "dropped": ["get_order_details", "get_order_details"]}
+{"task_id": "56", "guard": "one_tool_call", "dropped": ["get_order_details"]}
+{"task_id": "62", "guard": "one_tool_call", "dropped": ["get_order_details", "get_order_details"]}
+{"task_id": "62", "guard": "one_tool_call", "dropped": ["get_order_details"]}
+{"task_id": "64", "guard": "one_tool_call", "dropped": ["get_order_details", "get_order_details"]}
+{"task_id": "64", "guard": "one_tool_call", "dropped": ["get_order_details"]}
+{"task_id": "65", "guard": "one_tool_call", "dropped": ["get_product_details", "get_product_details"]}
+{"task_id": "70", "guard": "one_tool_call", "dropped": ["get_order_details", "get_order_details"]}
+{"task_id": "68", "guard": "one_tool_call", "dropped": ["get_order_details"]}
+{"task_id": "71", "guard": "one_tool_call", "dropped": ["get_order_details", "get_order_details", "get_order_details"]}
+{"task_id": "74", "guard": "one_tool_call", "dropped": ["get_order_details", "get_order_details", "get_order_details"]}
+{"task_id": "74", "guard": "one_tool_call", "dropped": ["get_order_details", "get_order_details"]}
+{"task_id": "71", "guard": "one_tool_call", "dropped": ["get_product_details"]}
+{"task_id": "74", "guard": "one_tool_call", "dropped": ["get_order_details"]}
+{"task_id": "79", "guard": "one_tool_call", "dropped": ["get_order_details", "get_order_details"]}
+{"task_id": "79", "guard": "one_tool_call", "dropped": ["get_order_details"]}
+{"task_id": "86", "guard": "one_tool_call", "dropped": ["get_order_details", "get_order_details", "get_order_details", "get_order_details"]}
+{"task_id": "86", "guard": "one_tool_call", "dropped": ["get_order_details", "get_order_details", "get_order_details"]}
+{"task_id": "90", "guard": "one_tool_call", "dropped": ["get_order_details", "get_order_details"]}
+{"task_id": "90", "guard": "one_tool_call", "dropped": ["get_order_details"]}
+{"task_id": "94", "guard": "one_tool_call", "dropped": ["get_order_details", "get_order_details"]}
+{"task_id": "94", "guard": "one_tool_call", "dropped": ["get_order_details"]}
+{"task_id": "97", "guard": "one_tool_call", "dropped": ["get_order_details"]}
+{"task_id": "100", "guard": "one_tool_call", "dropped": ["get_order_details", "get_order_details", "get_order_details", "get_order_details"]}
+{"task_id": "100", "guard": "one_tool_call", "dropped": ["get_order_details", "get_order_details", "get_order_details"]}
+{"task_id": "101", "guard": "one_tool_call", "dropped": ["get_order_details", "get_order_details"]}
+{"task_id": "101", "guard": "one_tool_call", "dropped": ["get_order_details"]}
+{"task_id": "102", "guard": "one_tool_call", "dropped": ["get_order_details", "get_order_details"]}
+{"task_id": "102", "guard": "one_tool_call", "dropped": ["get_order_details"]}
+{"task_id": "108", "guard": "one_tool_call", "dropped": ["get_order_details", "get_order_details"]}
+{"task_id": "108", "guard": "one_tool_call", "dropped": ["get_order_details"]}
+{"task_id": "111", "guard": "one_tool_call", "dropped": ["get_order_details", "get_order_details", "get_order_details"]}
+{"task_id": "111", "guard": "one_tool_call", "dropped": ["get_order_details", "get_order_details"]}
+{"task_id": "5", "guard": "one_tool_call", "dropped": ["get_order_details", "get_order_details"]}
+{"task_id": "5", "guard": "one_tool_call", "dropped": ["get_product_details"]}
+{"guard": "item_option_warning", "tool": "modify_pending_order_items", "items": ["3098764622 (deck material: plastic, length: 34 inch, design: plain)"]}
+{"task_id": "9", "guard": "one_tool_call", "dropped": ["get_order_details", "get_order_details"]}
+{"task_id": "9", "guard": "one_tool_call", "dropped": ["get_product_details"]}
+{"task_id": "12", "guard": "one_tool_call", "dropped": ["get_order_details"]}
+{"task_id": "18", "guard": "one_tool_call", "dropped": ["get_order_details"]}
+{"task_id": "26", "guard": "one_tool_call", "dropped": ["get_order_details", "get_order_details", "get_order_details"]}
+{"task_id": "26", "guard": "one_tool_call", "dropped": ["get_order_details", "get_order_details"]}
+{"task_id": "26", "guard": "one_tool_call", "dropped": ["get_order_details"]}
+{"task_id": "27", "guard": "one_tool_call", "dropped": ["get_order_details", "get_order_details", "get_order_details"]}
+{"task_id": "32", "guard": "one_tool_call", "dropped": ["get_order_details", "get_order_details", "get_order_details", "get_order_details"]}
+{"task_id": "27", "guard": "one_tool_call", "dropped": ["get_order_details", "get_order_details"]}
+{"task_id": "32", "guard": "one_tool_call", "dropped": ["get_order_details", "get_order_details", "get_order_details"]}
+{"task_id": "32", "guard": "one_tool_call", "dropped": ["get_order_details", "get_order_details"]}
+{"task_id": "33", "guard": "one_tool_call", "dropped": ["get_order_details", "get_order_details"]}
+{"task_id": "33", "guard": "one_tool_call", "dropped": ["get_order_details"]}
+{"task_id": "36", "guard": "one_tool_call", "dropped": ["get_product_details", "get_product_details", "get_product_details"]}
+{"task_id": "42", "guard": "one_tool_call", "dropped": ["get_order_details"]}
+{"task_id": "36", "guard": "one_tool_call", "dropped": ["get_product_details", "get_product_details"]}
+{"task_id": "38", "guard": "one_tool_call", "dropped": ["get_product_details", "get_product_details", "get_product_details"]}
+{"task_id": "38", "guard": "one_tool_call", "dropped": ["get_product_details", "get_product_details"]}
+{"task_id": "49", "guard": "one_tool_call", "dropped": ["get_order_details", "get_order_details", "get_order_details"]}
+{"task_id": "49", "guard": "one_tool_call", "dropped": ["get_order_details", "get_order_details"]}
+{"task_id": "53", "guard": "one_tool_call", "dropped": ["get_order_details", "get_order_details"]}
+{"task_id": "53", "guard": "one_tool_call", "dropped": ["get_order_details"]}
+{"task_id": "56", "guard": "one_tool_call", "dropped": ["get_order_details", "get_order_details"]}
+{"task_id": "56", "guard": "one_tool_call", "dropped": ["get_order_details"]}
+{"task_id": "55", "guard": "one_tool_call", "dropped": ["get_order_details", "get_order_details", "get_order_details", "get_order_details"]}
+{"task_id": "55", "guard": "one_tool_call", "dropped": ["get_order_details", "get_order_details", "get_order_details"]}
+{"task_id": "62", "guard": "one_tool_call", "dropped": ["get_order_details"]}
+{"task_id": "64", "guard": "one_tool_call", "dropped": ["get_order_details", "get_order_details"]}
+{"task_id": "64", "guard": "one_tool_call", "dropped": ["get_order_details"]}
+{"task_id": "70", "guard": "one_tool_call", "dropped": ["get_order_details", "get_order_details", "get_order_details"]}
+{"task_id": "70", "guard": "one_tool_call", "dropped": ["get_order_details", "get_order_details"]}
+{"task_id": "68", "guard": "one_tool_call", "dropped": ["get_order_details", "get_order_details"]}
+{"task_id": "68", "guard": "one_tool_call", "dropped": ["get_order_details"]}
+{"task_id": "74", "guard": "one_tool_call", "dropped": ["get_order_details", "get_order_details", "get_order_details"]}
+{"task_id": "74", "guard": "one_tool_call", "dropped": ["get_order_details", "get_order_details"]}
+{"task_id": "74", "guard": "one_tool_call", "dropped": ["get_order_details"]}
+{"task_id": "79", "guard": "one_tool_call", "dropped": ["get_order_details", "get_order_details"]}
+{"task_id": "79", "guard": "one_tool_call", "dropped": ["get_order_details"]}
+{"task_id": "86", "guard": "one_tool_call", "dropped": ["get_order_details", "get_order_details", "get_order_details"]}
+{"task_id": "90", "guard": "one_tool_call", "dropped": ["get_order_details", "get_order_details"]}
+{"task_id": "94", "guard": "one_tool_call", "dropped": ["get_order_details", "get_order_details"]}
+{"task_id": "90", "guard": "one_tool_call", "dropped": ["get_order_details"]}
+{"task_id": "94", "guard": "one_tool_call", "dropped": ["get_order_details"]}
+{"task_id": "79", "guard": "one_tool_call", "dropped": ["get_item_details"]}
+{"task_id": "97", "guard": "one_tool_call", "dropped": ["get_order_details"]}
+{"task_id": "100", "guard": "one_tool_call", "dropped": ["get_order_details", "get_order_details", "get_order_details", "get_order_details"]}
+{"guard": "item_option_warning", "tool": "modify_pending_order_items", "items": ["9440686670 (color: green, battery life: 20 hours, water resistance: no)"]}
+{"task_id": "100", "guard": "one_tool_call", "dropped": ["get_order_details", "get_order_details", "get_order_details"]}
+{"task_id": "101", "guard": "one_tool_call", "dropped": ["get_order_details", "get_order_details"]}
+{"task_id": "101", "guard": "one_tool_call", "dropped": ["get_order_details"]}
+{"task_id": "102", "guard": "one_tool_call", "dropped": ["get_order_details", "get_order_details"]}
+{"task_id": "108", "guard": "one_tool_call", "dropped": ["get_order_details", "get_order_details"]}
+{"task_id": "102", "guard": "one_tool_call", "dropped": ["get_order_details"]}
+{"task_id": "108", "guard": "one_tool_call", "dropped": ["get_order_details"]}
+{"task_id": "111", "guard": "one_tool_call", "dropped": ["get_order_details", "get_order_details", "get_order_details"]}
+{"task_id": "111", "guard": "one_tool_call", "dropped": ["get_order_details", "get_order_details"]}
+{"task_id": "111", "guard": "one_tool_call", "dropped": ["get_order_details"]}
+{"task_id": "111", "guard": "one_tool_call", "dropped": ["get_product_details"]}
+{"guard": "item_option_warning", "tool": "modify_pending_order_items", "items": ["9594745976 (deck material: plastic, length: 34 inch, design: custom)"]}
+{"guard": "order_id_warning", "tool": "return_delivered_order_items", "order_id": "#W8488728"}
